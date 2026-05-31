@@ -74,6 +74,35 @@ python scripts/convert_models.py
 python camera.py
 ```
 
+## Using `uv` (recommended)
+
+This project uses `uv` as the preferred tool for virtualenv, dependency, and task management. `uv` provides a lightweight, reproducible workflow for creating environments and running commands.
+
+Install `uv` (user install recommended):
+
+```bash
+python3 -m pip install --user uv
+```
+
+Suggested minimal workflow (you can continue to use `setup.sh` if preferred):
+
+```bash
+# create or ensure a virtualenv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# install project dependencies (pyproject/requirements)
+pip install -e .
+
+# convert models (one-time)
+python scripts/convert_models.py
+
+# run the camera app
+python camera.py --prompt "oil painting style, masterpiece"
+```
+
+Use `uv` to manage and run tasks if you prefer an integrated CLI experience — install `uv` and consult its docs for its available commands and options. If you'd like, I can add `uv` task configuration files or `uv`-specific run scripts to automate the commands above.
+
 ## Usage
 
 ### Basic

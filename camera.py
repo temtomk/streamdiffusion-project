@@ -1,39 +1,15 @@
 #!/usr/bin/env python3
-"""
-StreamDiffusion for Mac — Real-time Camera img2img Pipeline
-
-CoreML-accelerated real-time image-to-image transformation using
-diffusion models on Apple Silicon. Achieves 22.7 FPS on M3 Ultra
-with SDXS-512 at 512x512 resolution.
-
-Architecture:
-  - Camera thread:    captures frames continuously
-  - Inference thread: runs full CoreML pipeline (VAE enc → UNet → VAE dec)
-  - Display thread:   blends camera + AI output at 30+ FPS
-
-Usage:
-    python camera.py --prompt "oil painting style, masterpiece"
-    python camera.py --prompt "watercolor painting" --blend 0.3
-    python camera.py --model sd-turbo --prompt "anime style"
-
-Controls:
-    q     : quit
-    s     : save current frame
-    n / p : next / previous prompt
-    + / - : adjust camera blend ratio
-    e / d : adjust EMA smoothing
-"""
 import os
 import sys
-import time
-import gc
-import argparse
-import threading
-import numpy as np
-import cv2
-import coremltools as ct
 
-COREML_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "coreml_models")
+# Ensure local `src/` is importable when running the top-level script
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+
+from streamdiffusion.camera import main
+
+
+if __name__ == "__main__":
+    main()
 
 DEFAULT_PROMPTS = [
     "oil painting style, masterpiece, highly detailed",
